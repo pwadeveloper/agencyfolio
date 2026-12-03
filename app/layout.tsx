@@ -15,10 +15,26 @@ const interTight = Inter_Tight({
   weight: ["400", "500", "600"],
 });
 
+const title = "Kaykav Studios® | Selected Work";
+const description =
+  "Websites, products and design systems designed and built by Kaykav Studios.";
+
+// The share image is app/opengraph-image.jpg: the header with the hands joined.
+// Next.js adds the og:image and twitter:image tags for it.
 export const metadata: Metadata = {
-  title: "Kaykav Studios® | Selected Work",
-  description:
-    "Websites, products and design systems designed and built by Kaykav Studios.",
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "Kaykav Studios",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export const viewport: Viewport = {
