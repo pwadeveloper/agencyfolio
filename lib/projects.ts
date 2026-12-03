@@ -38,20 +38,6 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    slug: "yunifi",
-    name: "Yunifi",
-    type: "Design System",
-    sector: "Brand & Product",
-    description:
-      "Brand guidelines and the design system behind Yunifi, a product by OpenSky Technologies.",
-    url: "https://yunifi-design-system.vercel.app/",
-    domain: "yunifi-design-system.vercel.app",
-    color: "#6d5bfd",
-    chrome: "light",
-    desktop: yunifi,
-    mobile: yunifiMobile,
-  },
-  {
     slug: "rayden",
     name: "Rayden UI",
     type: "Design System",
@@ -64,6 +50,20 @@ export const projects: Project[] = [
     chrome: "dark",
     desktop: rayden,
     mobile: raydenMobile,
+  },
+  {
+    slug: "yunifi",
+    name: "Yunifi",
+    type: "Design System",
+    sector: "Brand & Product",
+    description:
+      "Brand guidelines and the design system behind Yunifi, a product by OpenSky Technologies.",
+    url: "https://yunifi-design-system.vercel.app/",
+    domain: "yunifi-design-system.vercel.app",
+    color: "#6d5bfd",
+    chrome: "light",
+    desktop: yunifi,
+    mobile: yunifiMobile,
   },
   {
     slug: "heartbeat",
