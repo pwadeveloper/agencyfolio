@@ -1,6 +1,6 @@
-# KayKav Academy: Selected Work
+# Kaykav Studios: Selected Work
 
-A one-page portfolio for KayKav Academy. Every project card links out to the live site.
+A one-page portfolio for Kaykav Studios. Every project card links out to the live site.
 
 ## Run it
 
@@ -14,17 +14,18 @@ pnpm build      # production build (fully static)
 
 - **Projects:** `lib/projects.ts`. Each entry has a name, type (`Website` or `Design System`), sector, description, URL, a brand colour for its card panel, and two screenshots.
 - **Screenshots:** `public/work/<slug>.jpg` (desktop, 1600×1000) and `public/work/mobile/<slug>.jpg` (mobile, 640 wide). Replace a file with the same name to refresh it.
-- **Contact email and course link:** `lib/site.ts`.
+- **Contact email and course link:** `lib/site.ts`. The email is stored in two parts and only joined when a visitor clicks a contact button, which opens their mail app. It is never shown on the page.
 
 ## Sections
 
 | Section | File | Notes |
 | --- | --- | --- |
 | Nav | `components/nav.tsx` | Floating pill |
-| Hero | `components/hero.tsx` | Screenshot mosaic with the wordmark. Keep dark screenshots in the bottom row so the white type reads. |
-| Intro | `components/intro.tsx` | Statement and project marquee |
+| Hero | `components/hero.tsx`, `components/hands-stage.tsx` | Looping Creation of Adam hands built from glitching boxes of our work (transparent video), then the studio statement. On mouse devices, hovering the hands reveals photoreal hands through a mesh lens. Assets in `public/hero/`, made by `scripts/hands/`. |
 | Works | `components/works.tsx` | Filter by type, Grid or List view. List view shows a cursor-following preview on mouse devices. |
-| Let's connect | `components/connect.tsx` | Curved 3D carousel (drag to scrub, pauses on hover) and copy-email box |
+| Let's connect | `components/connect.tsx` | "Contact us" opens the visitor's mail app (address never displayed) |
 | Footer | `components/footer.tsx` | Links and full-width wordmark |
 
-All motion respects `prefers-reduced-motion`.
+The custom cursor (`components/cursor.tsx`) is a tracking box like the ones in the header loop. It snaps around links and buttons and frames the photo lens over the hands. It only runs on mouse and trackpad devices; touch screens keep their normal behaviour.
+
+All motion respects `prefers-reduced-motion`: the header shows a still of the settled hands instead of the loop.

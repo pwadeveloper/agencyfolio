@@ -1,6 +1,6 @@
 type MarkProps = { className?: string; title?: string };
 
-/** The KayKav Academy "K" mark. Inherits colour from the surrounding text. */
+/** The Kaykav "K" mark. Inherits colour from the surrounding text. */
 export function Mark({ className, title }: MarkProps) {
   return (
     <svg

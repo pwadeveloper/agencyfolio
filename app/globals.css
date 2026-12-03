@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #ebebeb;
+  --color-paper: #ffffff;
   --color-ink: #0b0b0b;
   --color-mute: #6e6e6e;
   --color-faint: #a3a3a3;
@@ -41,43 +41,7 @@
   }
 }
 
-/* ───────────────── Hero mosaic ───────────────── */
-
-.hero-grid {
-  display: grid;
-  gap: 6px;
-  height: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-template-rows: 0.9fr 1.5fr 1fr;
-  grid-template-areas:
-    "a a"
-    "c e"
-    "d d";
-}
-
-@media (min-width: 768px) {
-  .hero-grid {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-template-rows: 0.78fr 1.4fr 0.92fr;
-    grid-template-areas:
-      "a a a a a a a b b b b b"
-      "c c c d d d d d d e e e"
-      "f f f f g g g g h h h h";
-  }
-}
-
-@keyframes tile-in {
-  from {
-    opacity: 0;
-    transform: scale(1.08);
-  }
-}
-
-@keyframes rise {
-  from {
-    transform: translateY(105%);
-  }
-}
+/* ───────────────── Motion ───────────────── */
 
 @keyframes fade-up {
   from {
@@ -86,55 +50,96 @@
   }
 }
 
-@keyframes marquee {
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes draw {
-  from {
-    transform: scaleX(0);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .anim-tile {
-    animation: tile-in 1.1s var(--ease-out-expo) both;
-    animation-delay: calc(var(--i, 0) * 70ms);
-  }
-
-  .anim-rise {
-    animation: rise 1.1s var(--ease-out-expo) both;
-    animation-delay: var(--d, 250ms);
-  }
-
-  .anim-draw {
-    animation: draw 1s var(--ease-out-expo) both;
-    animation-delay: 550ms;
-    transform-origin: left;
-  }
-
   .anim-fade-up {
     animation: fade-up 0.6s var(--ease-out-quart) both;
     animation-delay: calc(var(--i, 0) * 50ms);
   }
-
-  .marquee-track {
-    animation: marquee 45s linear infinite;
-  }
-
-  .marquee:hover .marquee-track {
-    animation-play-state: paused;
-  }
 }
 
-.marquee {
-  mask-image: linear-gradient(
-    to right,
-    transparent,
-    #000 12%,
-    #000 88%,
-    transparent
-  );
+/* ───────────────── Cursor (components/cursor.tsx) ───────────────── */
+
+/* Only once the custom cursor has mounted, and only for mouse and trackpad users. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
+
+.cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.cursor[data-visible="true"] {
+  opacity: 1;
+}
+
+.cursor-frame,
+.cursor-dot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+.cursor-frame i {
+  position: absolute;
+  width: var(--c, 7px);
+  height: var(--c, 7px);
+  border: 0 solid #fff;
+}
+
+.cursor-frame i:nth-child(1) {
+  top: 0;
+  left: 0;
+  border-top-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.cursor-frame i:nth-child(2) {
+  top: 0;
+  right: 0;
+  border-top-width: 1.5px;
+  border-right-width: 1.5px;
+}
+
+.cursor-frame i:nth-child(3) {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1.5px;
+  border-left-width: 1.5px;
+}
+
+.cursor-frame i:nth-child(4) {
+  right: 0;
+  bottom: 0;
+  border-right-width: 1.5px;
+  border-bottom-width: 1.5px;
+}
+
+.cursor-label {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 6px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
 }

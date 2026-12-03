@@ -1,3 +1,4 @@
+import { EmailButton } from "@/components/email-button";
 import { Mark } from "@/components/mark";
 
 const links = [
@@ -18,7 +19,7 @@ export function Nav() {
         >
           <Mark className="size-[18px]" />
           <span>
-            KayKav Academy<sup className="ml-px text-[9px]">®</sup>
+            Kaykav Studios<sup className="ml-px text-[9px]">®</sup>
           </span>
         </a>
 
@@ -35,13 +36,10 @@ export function Nav() {
           ))}
         </ul>
 
-        <a
-          href="#contact"
-          className="ml-1 flex h-9 items-center gap-2 rounded-full bg-ink px-4 text-[13px] font-medium text-white transition-transform duration-150 ease-out active:scale-[0.97]"
-        >
+        <EmailButton className="ml-1 flex h-9 items-center gap-2 rounded-full bg-ink px-4 text-[13px] font-medium text-white transition-transform duration-150 ease-out active:scale-[0.97]">
           <span aria-hidden className="size-1.5 rounded-full bg-white" />
           Let&rsquo;s talk
-        </a>
+        </EmailButton>
       </nav>
     </header>
   );

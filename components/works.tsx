@@ -203,7 +203,7 @@ function BrowserFrame({
     >
       <div
         className={`flex h-4 items-center gap-1 px-2 md:h-6 md:px-3 ${
-          dark ? "bg-[#262321]" : "bg-[#f3f3f3]"
+          dark ? "bg-[#262321]" : "bg-white"
         }`}
       >
         {[0, 1, 2].map((dot) => (

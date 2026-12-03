@@ -1,3 +1,4 @@
+import { EmailButton } from "@/components/email-button";
 import { projects } from "@/lib/projects";
 import { site } from "@/lib/site";
 
@@ -6,7 +7,7 @@ export function Footer() {
     <footer className="@container overflow-hidden px-4 pt-20 md:px-6 md:pt-28">
       <div className="grid grid-cols-2 gap-x-6 gap-y-12 text-[13px] leading-[1.6] md:grid-cols-12">
         <div className="col-span-2 md:col-span-5">
-          <p className="font-medium">KayKav Academy®</p>
+          <p className="font-medium">Kaykav Studios®</p>
           <p className="mt-1 max-w-[34ch] text-mute">
             A design and engineering studio. Websites, products, design
             systems, and a course that teaches you to build your own.
@@ -35,12 +36,9 @@ export function Footer() {
           <p className="text-mute">Studio</p>
           <ul className="mt-1">
             <li>
-              <a
-                href={`mailto:${site.email}`}
-                className="transition-colors hover:text-mute"
-              >
+              <EmailButton className="transition-colors hover:text-mute">
                 Email us
-              </a>
+              </EmailButton>
             </li>
             <li>
               <a
@@ -65,9 +63,9 @@ export function Footer() {
 
       <p
         aria-hidden
-        className="mt-20 font-display text-[calc(100cqw/6.8)] leading-[0.8] font-medium tracking-[-0.07em] whitespace-nowrap md:mt-28"
+        className="mt-20 font-display text-[calc(100cqw/5.84)] leading-[0.8] font-medium tracking-[-0.07em] whitespace-nowrap md:mt-28"
       >
-        KayKav Academy
+        Kaykav Studios
       </p>
     </footer>
   );

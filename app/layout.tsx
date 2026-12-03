@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
+import { Cursor } from "@/components/cursor";
+
 import "./globals.css";
 
 const inter = Inter({
@@ -14,13 +16,13 @@ const interTight = Inter_Tight({
 });
 
 export const metadata: Metadata = {
-  title: "KayKav Academy® | Selected Work",
+  title: "Kaykav Studios® | Selected Work",
   description:
-    "Websites, products and design systems designed and built by KayKav Academy.",
+    "Websites, products and design systems designed and built by Kaykav Studios.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ebebeb",
+  themeColor: "#ffffff",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${inter.variable} ${interTight.variable} antialiased`}
     >
-      <body className="bg-paper font-sans text-ink">{children}</body>
+      <body className="bg-paper font-sans text-ink">
+        {children}
+        <Cursor />
+      </body>
     </html>
   );
 }
